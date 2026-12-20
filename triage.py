@@ -18,7 +18,7 @@ from agent import confidence, facts as F, gate as G, i18n, sources
 
 ROOT = Path(__file__).resolve().parent
 FAST = "--fast" in sys.argv
-LANG = "en" if "--lang" in sys.argv and sys.argv[sys.argv.index("--lang") + 1] == "en" else "es"
+LANG = "en" if "--lang" in sys.argv and sys.argv[sys.argv.index("--lang") + 1:][:1] == ["en"] else "es"
 t = i18n.make(LANG)
 NAME = {"siem": "SIEM", "workspace": "Workspace", "idp": "IdP", "edr": "EDR",
         "mdm": "MDM", "threat_intel": "Threat intel"}
